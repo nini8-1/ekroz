@@ -1,5 +1,5 @@
 'use strict';
-const categories={writing:{type:'thought',label:'WRITING',zh:'文字筆記',en:'Notes'},textiles:{type:'thread',label:'TEXTILES',zh:'織品',en:'Textiles'},design:{type:'form',label:'DESIGN',zh:'設計',en:'Design'}};
+const categories={design:{type:'form',label:'3D',zh:'3D',en:'3D',anchor:'archive-3d'},textiles:{type:'thread',label:'TEXTILES',zh:'織物',en:'Textiles',anchor:'archive-textiles'},writing:{type:'thought',label:'WRITING',zh:'文字紀錄',en:'Writing',anchor:'archive-writing'}};
 let lang='zh', activeFilter='all', settings={}, entries=[], current=null;
 try{lang=localStorage.getItem('ekroz-language')==='en'?'en':'zh'}catch{}
 const grid=document.getElementById('archive-grid'), dialog=document.getElementById('detail');
@@ -39,7 +39,7 @@ function richContent(html){
 function setText(id,value){const el=$(id);if(el&&value!==undefined&&value!=='')el.textContent=value}
 function updateSettings(){
   const s=settings;
-  if(s.brand){document.title=s.brand+' — Digital Garden';const logo=document.querySelector('.wordmark');logo.replaceChildren(document.createTextNode(s.brand),elem('span','','.'));document.querySelector('footer span').textContent=s.brand+' © '+new Date().getFullYear()}
+  if(s.brand){document.title=s.brand+' — Digital Garden';const logo=document.querySelector('.wordmark');logo.setAttribute('aria-label',s.brand);const mark=logo.querySelector('img');if(mark)mark.alt=s.brand;document.querySelector('footer span').textContent=s.brand+' © '+new Date().getFullYear()}
   setText('hero-label',s.hero_label);setText('hero-meta',s.hero_meta);setText('hero-line-1',s.hero_line_1);setText('hero-line-2',s.hero_line_2);
   setText('intro',s['intro_'+lang]||s.intro_zh);setText('about-heading',s['about_heading_'+lang]||s.about_heading_zh);setText('about-copy',s['about_'+lang]||s.about_zh);
   if(typeof s.accent==='string'&&/^#[0-9a-f]{6}$/i.test(s.accent))document.documentElement.style.setProperty('--accent',s.accent);
@@ -53,7 +53,7 @@ function createEntry(item,index){
   if(cover&&layout==='pattern')layout='standard';
   const cls={paper:'text-entry',note:'note-entry',pattern:'thread-entry',wide:'image-entry',right:'image-entry patina',standard:'image-entry standard-entry'}[layout]||'note-entry';
   const article=elem('article','entry '+cls+(index>=5?' extra-entry':''));article.dataset.type=cat.type;
-  const studyLink=item.category==='textiles'&&item.page==='textiles.html';const button=elem(studyLink?'a':'button','entry-open');if(studyLink)button.href='textiles.html';else button.type='button';
+  const studyLink=item.category==='textiles'&&item.page==='textiles.html';if(studyLink)article.classList.add('textile-preview');const button=elem(studyLink?'a':'button','entry-open');if(studyLink)button.href='textiles.html';else button.type='button';
   if(['wide','right','standard'].includes(layout)&&cover){const photo=elem('div','photo');photo.append(makeImage(item.cover,title));button.append(photo)}
   else if(layout==='pattern'){const paper=elem('div','thread-paper');paper.append(pattern(),elem('div','pattern-label','FILET CROCHET / STUDY'));button.append(paper)}
   else{const paper=elem('div',layout==='paper'?'text-paper':'note');const meta=elem('div','entry-meta',cat.label);if(item.date)meta.append(elem('span','',item.date.replaceAll('-','.')));paper.append(meta,elem('h3','',title));if(layout==='paper')paper.append(elem('div','tiny-line'));paper.append(elem('p','',tr(item,'subtitle')));button.append(paper)}
@@ -65,7 +65,14 @@ function renderArchive(){
   const visible=entries.filter(e=>e.visible!==false&&(activeFilter==='all'||categories[e.category].type===activeFilter));
   grid.classList.toggle('filtered',activeFilter!=='all');grid.replaceChildren();
   if(!visible.length){grid.append(elem('p','empty-state',lang==='zh'?'目前還沒有內容。':'Nothing here yet.'));return}
-  visible.forEach((item,index)=>grid.append(createEntry(item,index)));
+  for(const [key,cat] of Object.entries(categories)){
+    const items=visible.filter(e=>e.category===key);
+    if(!items.length)continue;
+    const group=elem('section','archive-group group-'+key);group.id=cat.anchor;
+    const heading=elem('h3','archive-category-title',cat[lang]);
+    const itemsGrid=elem('div','archive-group-items');items.forEach((item,index)=>itemsGrid.append(createEntry(item,index)));
+    group.append(heading,itemsGrid);grid.append(group);
+  }
 }
 function renderDetail(){
   if(!current)return;const item=current, title=lang==='en'?item.title_en||item.title:item.title||item.title_en;
@@ -83,12 +90,16 @@ function updateLanguage(){
   updateSettings();renderArchive();if(current)renderDetail();
 }
 $('lang').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('ekroz-language',lang)}catch{}updateLanguage()});
-const filters=document.querySelectorAll('[data-filter]');filters.forEach(btn=>{btn.setAttribute('aria-pressed',String(btn.dataset.filter===activeFilter));btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter;filters.forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn))});renderArchive()})});
+const filters=document.querySelectorAll('[data-filter]');
+function setFilter(value){activeFilter=value;filters.forEach(b=>{const on=b.dataset.filter===value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});renderArchive()}
+filters.forEach(btn=>{btn.setAttribute('aria-pressed',String(btn.dataset.filter===activeFilter));btn.addEventListener('click',()=>setFilter(btn.dataset.filter))});
+document.querySelectorAll('[data-archive-nav]').forEach(a=>a.addEventListener('click',()=>{if(activeFilter!=='all')setFilter('all')}));
 $('close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener('close',()=>current=null);
 async function loadJSON(path){const res=await fetch(path,{cache:'no-cache'});if(!res.ok)throw new Error(path+' '+res.status);return res.json()}
 async function start(){
-  try{const [s,...lists]=await Promise.all([loadJSON('data/settings.json'),...Object.keys(categories).map(key=>loadJSON('data/'+key+'.json'))]);settings=s;entries=lists.flatMap((list,i)=>list.map(item=>({...item,category:Object.keys(categories)[i]}))).sort((a,b)=>(Number(a.order)||100)-(Number(b.order)||100));updateLanguage()}
+  try{const [s,...lists]=await Promise.all([loadJSON('data/settings.json'),...Object.keys(categories).map(key=>loadJSON('data/'+key+'.json'))]);settings=s;entries=lists.flatMap((list,i)=>list.map(item=>({...item,category:Object.keys(categories)[i]}))).sort((a,b)=>(Number(a.order)||100)-(Number(b.order)||100));updateLanguage();const target=location.hash.slice(1);if(['archive-3d','archive-textiles','archive-writing'].includes(target))requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:'start'}))}
   catch(err){console.error(err);grid.replaceChildren(elem('p','empty-state',lang==='zh'?'載入內容時發生問題，請重新整理頁面。':'Unable to load content. Please refresh.'))}
 }
 start();
+
 
