@@ -53,13 +53,13 @@ function createEntry(item,index){
   if(cover&&layout==='pattern')layout='standard';
   const cls={paper:'text-entry',note:'note-entry',pattern:'thread-entry',wide:'image-entry',right:'image-entry patina',standard:'image-entry standard-entry'}[layout]||'note-entry';
   const article=elem('article','entry '+cls+(index>=5?' extra-entry':''));article.dataset.type=cat.type;
-  const button=elem('button','entry-open');button.type='button';
+  const studyLink=item.category==='textiles'&&item.page==='textiles.html';const button=elem(studyLink?'a':'button','entry-open');if(studyLink)button.href='textiles.html';else button.type='button';
   if(['wide','right','standard'].includes(layout)&&cover){const photo=elem('div','photo');photo.append(makeImage(item.cover,title));button.append(photo)}
   else if(layout==='pattern'){const paper=elem('div','thread-paper');paper.append(pattern(),elem('div','pattern-label','FILET CROCHET / STUDY'));button.append(paper)}
   else{const paper=elem('div',layout==='paper'?'text-paper':'note');const meta=elem('div','entry-meta',cat.label);if(item.date)meta.append(elem('span','',item.date.replaceAll('-','.')));paper.append(meta,elem('h3','',title));if(layout==='paper')paper.append(elem('div','tiny-line'));paper.append(elem('p','',tr(item,'subtitle')));button.append(paper)}
   const caption=elem('div','entry-caption');const label=elem('span');
   if(['paper','note'].includes(layout))label.textContent=cat[lang];else{label.append(elem('strong','',title));if(tr(item,'subtitle'))label.append(elem('small','',tr(item,'subtitle')))}
-  const plus=elem('span','', '+');plus.setAttribute('aria-hidden','true');caption.append(label,plus);button.append(caption);button.addEventListener('click',()=>{current=item;renderDetail();dialog.showModal()});article.append(button);return article;
+  const plus=elem('span','', '+');plus.setAttribute('aria-hidden','true');caption.append(label,plus);button.append(caption);if(!studyLink)button.addEventListener('click',()=>{current=item;renderDetail();dialog.showModal()});article.append(button);return article;
 }
 function renderArchive(){
   const visible=entries.filter(e=>e.visible!==false&&(activeFilter==='all'||categories[e.category].type===activeFilter));
@@ -91,3 +91,4 @@ async function start(){
   catch(err){console.error(err);grid.replaceChildren(elem('p','empty-state',lang==='zh'?'載入內容時發生問題，請重新整理頁面。':'Unable to load content. Please refresh.'))}
 }
 start();
+

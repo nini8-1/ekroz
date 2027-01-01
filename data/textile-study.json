@@ -1,0 +1,68 @@
+{
+  "year": "2026 — ONGOING",
+  "title": "織品研究檔案",
+  "title_en": "Textile research archive",
+  "intro": "以網格作為織物的基本單位，記錄從材料、針法、圖案到實體作品的製作過程。逐步建立可以重複、測量與修正的製作系統。",
+  "intro_en": "A record of the journey from material, stitches and pattern to textile, using the grid as a basic unit. A growing system for repeatable, measurable and revisable making.",
+  "cover": "images/textiles-2026.webp",
+  "materials": [
+    {
+      "kind": "線材 / THREAD",
+      "kind_en": "THREAD",
+      "title": "DMC No. 10 · BLANC",
+      "title_en": "DMC No. 10 · BLANC",
+      "notes": "10 號白色蕾絲線，色號 BLANC。",
+      "notes_en": "Size 10 white lace thread, shade BLANC.",
+      "crop": "146,715,150,150",
+      "image": ""
+    },
+    {
+      "kind": "工具 / HOOK",
+      "kind_en": "HOOK",
+      "title": "廣島水藍 1.5 mm",
+      "title_en": "Hiroshima · Aqua blue · 1.5 mm",
+      "notes": "水藍色握柄勾針，尺寸 1.5 mm。",
+      "notes_en": "Aqua-blue handled crochet hook, 1.5 mm.",
+      "crop": "272,757,160,125",
+      "image": ""
+    }
+  ],
+  "process": [
+    {
+      "title": "建立格線",
+      "title_en": "Draw the grid",
+      "notes": "將圖案轉為整格填黑或留白，記錄橫向及縱向格數。",
+      "notes_en": "Translate a motif into filled and empty cells; record columns and rows."
+    },
+    {
+      "title": "選擇網眼結構",
+      "title_en": "Choose the mesh",
+      "notes": "依細緻度與圖案需求，選擇一鎖針或二鎖針網眼。",
+      "notes_en": "Choose one-chain or two-chain meshes for the desired detail."
+    },
+    {
+      "title": "製作密度試片",
+      "title_en": "Make a swatch",
+      "notes": "使用同批線材與勾針，記下格數、實測寬高及量測條件。",
+      "notes_en": "Use the same thread and hook; record cells, dimensions and measuring conditions."
+    },
+    {
+      "title": "計算起針與編織",
+      "title_en": "Calculate and crochet",
+      "notes": "依格數計算基礎針位，再依第一列與立針方式調整起針。",
+      "notes_en": "Calculate base positions and adjust the foundation for the first row and turning chains."
+    },
+    {
+      "title": "收尾與尺寸測量",
+      "title_en": "Finish and measure",
+      "notes": "記錄包邊、短針、貝殼邊及定型後的完成尺寸。",
+      "notes_en": "Record the edging, single crochet, shell edging and finished dimensions after blocking."
+    },
+    {
+      "title": "保存原始織圖與修正",
+      "title_en": "Archive revisions",
+      "notes": "保存作品照、織圖版本、替代圖解及製作過程中的修改。",
+      "notes_en": "Archive photos, chart versions, alternative diagrams and revisions."
+    }
+  ]
+}

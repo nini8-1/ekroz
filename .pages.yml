@@ -192,6 +192,148 @@ content:
         label: 右側圖
       - value: standard
         label: 一般圖
+  - name: page
+    label: 獨立頁面路徑（保留 textiles.html）
+    type: string
+- name: textile_study
+  label: 織品研究｜材料與製作流程
+  type: file
+  path: data/textile-study.json
+  fields:
+  - name: year
+    label: 年份
+    type: string
+  - name: title
+    label: 頁面標題
+    type: string
+  - name: title_en
+    label: 英文標題
+    type: string
+  - name: intro
+    label: 介紹
+    type: text
+  - name: intro_en
+    label: 英文介紹
+    type: text
+  - name: cover
+    label: 總集照片
+    type: image
+  - name: materials
+    label: 材料與工具
+    type: object
+    list: true
+    fields:
+    - name: kind
+      label: 分類
+      type: string
+    - name: kind_en
+      label: 英文分類
+      type: string
+    - name: title
+      label: 名稱
+      type: string
+    - name: title_en
+      label: 英文名稱
+      type: string
+    - name: notes
+      label: 說明
+      type: string
+    - name: notes_en
+      label: 英文說明
+      type: string
+    - name: image
+      label: 獨立照片
+      type: image
+    - name: crop
+      label: 合照裁切座標
+      type: string
+  - name: process
+    label: 製作流程
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: 步驟
+      type: string
+    - name: title_en
+      label: 英文步驟
+      type: string
+    - name: notes
+      label: 紀錄
+      type: text
+    - name: notes_en
+      label: 英文紀錄
+      type: text
+- name: textile_works
+  label: 織品研究｜作品與織圖
+  type: file
+  path: data/textile-works.json
+  list: true
+  fields:
+  - name: id
+    label: 檔案編號
+    type: string
+  - name: title
+    label: 作品名稱
+    type: string
+  - name: title_en
+    label: 英文名稱
+    type: string
+  - name: image
+    label: 獨立作品照片（上傳後取代合照裁切）
+    type: image
+  - name: crop
+    label: 合照裁切座標（原圖用）
+    type: string
+  - name: wide
+    label: 寬幅作品
+    type: boolean
+  - name: date
+    label: 製作日期
+    type: date
+  - name: yarn
+    label: 線材
+    type: string
+  - name: hook
+    label: 勾針
+    type: string
+  - name: mesh
+    label: 網眼結構
+    type: string
+  - name: grid
+    label: 格數（寬 × 高）
+    type: string
+  - name: size
+    label: 完成尺寸
+    type: string
+  - name: edge
+    label: 包邊與收尾
+    type: string
+  - name: edge_en
+    label: 英文包邊紀錄
+    type: string
+  - name: gauge
+    label: 密度試片
+    type: string
+  - name: notes
+    label: 製作與修正紀錄
+    type: text
+  - name: notes_en
+    label: 英文製作紀錄
+    type: text
+  - name: pattern
+    label: 織圖或替代圖解
+    type: image
+  - name: pattern_notes
+    label: 織圖版本與說明
+    type: text
+  - name: pattern_notes_en
+    label: 英文織圖說明
+    type: text
+  - name: visible
+    label: 顯示於網站
+    type: boolean
+    default: true
 - name: design
   label: 設計作品
   type: file
@@ -262,3 +404,4 @@ content:
         label: 右側圖
       - value: standard
         label: 一般圖
+

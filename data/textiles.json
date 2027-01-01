@@ -1,18 +1,19 @@
 [
   {
-    "title": "網眼編研究",
-    "title_en": "Filet crochet studies",
+    "title": "織品研究：2026",
+    "title_en": "Textile Studies: 2026",
     "date": "",
-    "subtitle": "織圖與針法的紀錄",
-    "subtitle_en": "Patterns & techniques",
-    "body": "<p>以格線整理網眼編的圖案、針法與尺寸。</p><p>首頁格線為示意圖，實際織品照片與織圖待加入。</p>",
-    "body_en": "<p>A study of patterns, stitches and measurements on a grid.</p><p>The homepage grid is illustrative; actual pieces and patterns can be added later.</p>",
-    "cover": "",
+    "subtitle": "網眼編作品、材料與製作系統",
+    "subtitle_en": "Filet crochet · materials, patterns & process",
+    "cover": "images/textiles-2026.webp",
     "gallery": [],
-    "materials": "",
+    "body": "",
+    "body_en": "",
+    "materials": "DMC 10 BLANC / 廣島 1.5 mm",
     "size": "",
     "order": 30,
     "visible": true,
-    "layout": "pattern"
+    "layout": "standard",
+    "page": "textiles.html"
   }
 ]
