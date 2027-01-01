@@ -1,0 +1,264 @@
+media:
+  input: images
+  output: /images
+  categories:
+  - image
+  rename: safe
+content:
+- name: settings
+  label: 首頁與網站設定
+  type: file
+  path: data/settings.json
+  fields:
+  - name: brand
+    label: 網站名稱
+    type: string
+  - name: hero_label
+    label: 首頁小標
+    type: string
+  - name: hero_meta
+    label: 首頁右上資訊
+    type: string
+  - name: hero_line_1
+    label: 主標題第一行
+    type: string
+  - name: hero_line_2
+    label: 主標題第二行
+    type: string
+  - name: intro_zh
+    label: 首頁介紹（中文）
+    type: text
+  - name: intro_en
+    label: 首頁介紹（英文）
+    type: text
+  - name: about_heading_zh
+    label: 關於標題（中文）
+    type: string
+  - name: about_heading_en
+    label: 關於標題（英文）
+    type: string
+  - name: about_zh
+    label: 關於內容（中文）
+    type: text
+  - name: about_en
+    label: 關於內容（英文）
+    type: text
+  - name: accent
+    label: 點綴色
+    type: color
+- name: writing
+  label: 文字
+  type: file
+  path: data/writing.json
+  list: true
+  fields:
+  - name: title
+    label: 標題（中文）
+    type: string
+    required: true
+  - name: title_en
+    label: 標題（英文）
+    type: string
+  - name: date
+    label: 日期
+    type: date
+  - name: subtitle
+    label: 摘要 / 副標
+    type: text
+  - name: subtitle_en
+    label: 摘要 / 副標（英文）
+    type: text
+  - name: cover
+    label: 封面照片
+    type: image
+  - name: gallery
+    label: 作品相簿
+    type: image
+    options:
+      multiple: true
+  - name: body
+    label: 內容（中文）
+    type: rich-text
+    options:
+      format: html
+  - name: body_en
+    label: 內容（英文）
+    type: rich-text
+    options:
+      format: html
+  - name: order
+    label: 排序
+    type: number
+    default: 100
+    description: 數值越小越前面。建議每篇相差 10，方便插入。
+  - name: visible
+    label: 在網站顯示
+    type: boolean
+    default: true
+    description: 關閉只會在網頁隱藏，不會保護 GitHub 原始碼中的私密內容。
+  - name: layout
+    label: 首頁版面
+    type: select
+    default: auto
+    options:
+      values:
+      - value: auto
+        label: 自動
+      - value: paper
+        label: 文字紙張
+      - value: note
+        label: 文字筆記
+      - value: pattern
+        label: 織圖示意
+      - value: wide
+        label: 寬幅圖
+      - value: right
+        label: 右側圖
+      - value: standard
+        label: 一般圖
+- name: textiles
+  label: 織品
+  type: file
+  path: data/textiles.json
+  list: true
+  fields:
+  - name: title
+    label: 標題（中文）
+    type: string
+    required: true
+  - name: title_en
+    label: 標題（英文）
+    type: string
+  - name: date
+    label: 日期
+    type: date
+  - name: subtitle
+    label: 摘要 / 副標
+    type: text
+  - name: subtitle_en
+    label: 摘要 / 副標（英文）
+    type: text
+  - name: cover
+    label: 封面照片
+    type: image
+  - name: gallery
+    label: 作品相簿
+    type: image
+    options:
+      multiple: true
+  - name: body
+    label: 內容（中文）
+    type: rich-text
+    options:
+      format: html
+  - name: materials
+    label: 線材 / 工具
+    type: text
+  - name: size
+    label: 尺寸
+    type: string
+  - name: body_en
+    label: 內容（英文）
+    type: rich-text
+    options:
+      format: html
+  - name: order
+    label: 排序
+    type: number
+    default: 100
+    description: 數值越小越前面。建議每篇相差 10，方便插入。
+  - name: visible
+    label: 在網站顯示
+    type: boolean
+    default: true
+    description: 關閉只會在網頁隱藏，不會保護 GitHub 原始碼中的私密內容。
+  - name: layout
+    label: 首頁版面
+    type: select
+    default: auto
+    options:
+      values:
+      - value: auto
+        label: 自動
+      - value: paper
+        label: 文字紙張
+      - value: note
+        label: 文字筆記
+      - value: pattern
+        label: 織圖示意
+      - value: wide
+        label: 寬幅圖
+      - value: right
+        label: 右側圖
+      - value: standard
+        label: 一般圖
+- name: design
+  label: 設計作品
+  type: file
+  path: data/design.json
+  list: true
+  fields:
+  - name: title
+    label: 標題（中文）
+    type: string
+    required: true
+  - name: title_en
+    label: 標題（英文）
+    type: string
+  - name: date
+    label: 日期
+    type: date
+  - name: subtitle
+    label: 摘要 / 副標
+    type: text
+  - name: subtitle_en
+    label: 摘要 / 副標（英文）
+    type: text
+  - name: cover
+    label: 封面照片
+    type: image
+  - name: gallery
+    label: 作品相簿
+    type: image
+    options:
+      multiple: true
+  - name: body
+    label: 內容（中文）
+    type: rich-text
+    options:
+      format: html
+  - name: body_en
+    label: 內容（英文）
+    type: rich-text
+    options:
+      format: html
+  - name: order
+    label: 排序
+    type: number
+    default: 100
+    description: 數值越小越前面。建議每篇相差 10，方便插入。
+  - name: visible
+    label: 在網站顯示
+    type: boolean
+    default: true
+    description: 關閉只會在網頁隱藏，不會保護 GitHub 原始碼中的私密內容。
+  - name: layout
+    label: 首頁版面
+    type: select
+    default: auto
+    options:
+      values:
+      - value: auto
+        label: 自動
+      - value: paper
+        label: 文字紙張
+      - value: note
+        label: 文字筆記
+      - value: pattern
+        label: 織圖示意
+      - value: wide
+        label: 寬幅圖
+      - value: right
+        label: 右側圖
+      - value: standard
+        label: 一般圖

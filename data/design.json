@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Ivory Bloom",
+    "title_en": "Ivory Bloom",
+    "date": "",
+    "subtitle": "3D / ENVIRONMENT",
+    "subtitle_en": "3D / ENVIRONMENT",
+    "body": "<p>Blender 場景研究：庭院、石材與光影。</p>",
+    "body_en": "<p>A Blender environment study of courtyard spaces, stone and light.</p>",
+    "cover": "/images/ivory-bloom.webp",
+    "gallery": [],
+    "order": 20,
+    "visible": true,
+    "layout": "wide"
+  },
+  {
+    "title": "Patina",
+    "title_en": "Patina",
+    "date": "",
+    "subtitle": "3D / OBJECT",
+    "subtitle_en": "3D / OBJECT",
+    "body": "<p>剪刀模型：材質、金屬氧化與形體研究。</p>",
+    "body_en": "<p>A scissors model exploring material, metal oxidation and form.</p>",
+    "cover": "/images/patina.webp",
+    "gallery": [],
+    "order": 40,
+    "visible": true,
+    "layout": "right"
+  }
+]
