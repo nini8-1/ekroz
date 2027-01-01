@@ -4,7 +4,6 @@
     "title": "長方形網眼習作",
     "title_en": "Rectangular mesh study",
     "crop": "122,883,228,105",
-    "wide": false,
     "image": "",
     "date": "",
     "yarn": "DMC No. 10 · BLANC（系列使用）",
@@ -20,14 +19,15 @@
     "pattern": "",
     "pattern_notes": "",
     "pattern_notes_en": "",
-    "visible": true
+    "visible": true,
+    "pinned": false,
+    "updated_at": ""
   },
   {
     "id": "2026-02",
     "title": "小型異形網眼習作",
     "title_en": "Small shaped mesh study",
     "crop": "372,855,132,99",
-    "wide": false,
     "image": "",
     "date": "",
     "yarn": "DMC No. 10 · BLANC（系列使用）",
@@ -43,14 +43,15 @@
     "pattern": "",
     "pattern_notes": "",
     "pattern_notes_en": "",
-    "visible": true
+    "visible": true,
+    "pinned": false,
+    "updated_at": ""
   },
   {
     "id": "2026-03",
     "title": "直式網眼習作 A",
     "title_en": "Vertical mesh study A",
     "crop": "518,738,169,212",
-    "wide": false,
     "image": "",
     "date": "",
     "yarn": "DMC No. 10 · BLANC（系列使用）",
@@ -66,14 +67,15 @@
     "pattern": "",
     "pattern_notes": "",
     "pattern_notes_en": "",
-    "visible": true
+    "visible": true,
+    "pinned": false,
+    "updated_at": ""
   },
   {
     "id": "2026-04",
     "title": "直式網眼習作 B",
     "title_en": "Vertical mesh study B",
     "crop": "699,742,132,217",
-    "wide": false,
     "image": "",
     "date": "",
     "yarn": "DMC No. 10 · BLANC（系列使用）",
@@ -89,14 +91,15 @@
     "pattern": "",
     "pattern_notes": "",
     "pattern_notes_en": "",
-    "visible": true
+    "visible": true,
+    "pinned": false,
+    "updated_at": ""
   },
   {
     "id": "2026-05",
     "title": "長幅波浪邊習作",
     "title_en": "Long mesh with wavy edging",
     "crop": "325,961,525,131",
-    "wide": true,
     "image": "",
     "date": "",
     "yarn": "DMC No. 10 · BLANC（系列使用）",
@@ -112,14 +115,15 @@
     "pattern": "",
     "pattern_notes": "",
     "pattern_notes_en": "",
-    "visible": true
+    "visible": true,
+    "pinned": false,
+    "updated_at": ""
   },
   {
     "id": "2026-06",
     "title": "方形網眼習作 A",
     "title_en": "Square mesh study A",
     "crop": "151,1042,137,119",
-    "wide": false,
     "image": "",
     "date": "",
     "yarn": "DMC No. 10 · BLANC（系列使用）",
@@ -135,14 +139,15 @@
     "pattern": "",
     "pattern_notes": "",
     "pattern_notes_en": "",
-    "visible": true
+    "visible": true,
+    "pinned": false,
+    "updated_at": ""
   },
   {
     "id": "2026-07",
     "title": "方形網眼習作 B",
     "title_en": "Square mesh study B",
     "crop": "145,1178,140,130",
-    "wide": false,
     "image": "",
     "date": "",
     "yarn": "DMC No. 10 · BLANC（系列使用）",
@@ -158,14 +163,15 @@
     "pattern": "",
     "pattern_notes": "",
     "pattern_notes_en": "",
-    "visible": true
+    "visible": true,
+    "pinned": false,
+    "updated_at": ""
   },
   {
     "id": "2026-08",
     "title": "長幅貝殼邊習作",
     "title_en": "Long mesh with shell edging",
     "crop": "335,1108,486,202",
-    "wide": true,
     "image": "",
     "date": "",
     "yarn": "DMC No. 10 · BLANC（系列使用）",
@@ -181,6 +187,8 @@
     "pattern": "",
     "pattern_notes": "",
     "pattern_notes_en": "",
-    "visible": true
+    "visible": true,
+    "pinned": false,
+    "updated_at": ""
   }
 ]

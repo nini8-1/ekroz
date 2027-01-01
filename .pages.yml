@@ -285,9 +285,15 @@ content:
   - name: crop
     label: 合照裁切座標（原圖用）
     type: string
-  - name: wide
-    label: 寬幅作品
+  - name: pinned
+    label: 置頂作品
     type: boolean
+    default: false
+    description: 開啟後固定排在未置頂作品之前。
+  - name: updated_at
+    label: 最近更新日期
+    type: date
+    description: 每次新增或更新作品時填入當日日期，網站會依此由新到舊排列；未填則使用製作日期。
   - name: date
     label: 製作日期
     type: date
@@ -404,4 +410,5 @@ content:
         label: 右側圖
       - value: standard
         label: 一般圖
+
 
